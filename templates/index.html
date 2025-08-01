@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Recommendation System</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: white;
+      min-height: 100vh;
+      padding-top: 50px;
+    }
+    .container {
+      max-width: 700px;
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+    .btn-primary {
+      background-color: #ff4b2b;
+      border: none;
+    }
+    .recommendation-box {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container text-center">
+    <h1 class="mb-4">🎬 Movie Recommender</h1>
+    <form method="POST">
+      <div class="mb-3">
+        <input type="text" class="form-control" name="movie" placeholder="Enter your favorite movie..." required>
+      </div>
+      <button type="submit" class="btn btn-primary">Recommend 🎥</button>
+    </form>
+
+    {% if recommendations %}
+      <div class="recommendation-box mt-4">
+        <h3>Because you liked: <span class="text-warning">{{ selected_movie }}</span></h3>
+        <ul class="list-group mt-3">
+          {% for rec in recommendations %}
+            <li class="list-group-item list-group-item-info">{{ rec }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% elif selected_movie %}
+      <p class="mt-4 text-danger">No recommendations found for "{{ selected_movie }}"</p>
+    {% endif %}
+  </div>
+</body>
+</html>
